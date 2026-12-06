@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f0e3"/>
+  <rect x="0" y="0" width="14" height="630" fill="#7a0e1f"/>
+
+  <circle cx="1080" cy="110" r="270" fill="#f3b61f" opacity="0.16"/>
+  <circle cx="180" cy="560" r="190" fill="#7a0e1f" opacity="0.05"/>
+
+  <g font-family="Impact, 'Arial Narrow', sans-serif">
+    <text x="70" y="74" fill="#7a0e1f" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="6">I SUPPORT</text>
+    <text x="64" y="196" fill="#7a0e1f" font-size="136" letter-spacing="2">TVK</text>
+
+    <text x="70" y="282" fill="#180b0d" font-size="66" letter-spacing="1">A NEW TAMIL NADU</text>
+    <text x="66" y="396" fill="#7a0e1f" font-size="118" letter-spacing="1">RISES.</text>
+  </g>
+
+  <rect x="70" y="424" width="230" height="8" fill="#f3b61f"/>
+
+  <text x="70" y="484" fill="#6b5a54" font-family="Arial, sans-serif" font-size="25" font-weight="600">Social justice · Tamil pride · Equality</text>
+  <text x="70" y="548" fill="#7a0e1f" font-family="'Nirmala UI', 'Noto Sans Tamil', sans-serif" font-size="44" font-weight="700">வெற்றி நமது பயணம்</text>
+  <text x="70" y="590" fill="#6b5a54" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4">A PEOPLE'S MOVEMENT FOR TAMIL NADU</text>
+
+  <g transform="translate(876 0)">
+    <rect width="324" height="630" fill="#7a0e1f"/>
+    <rect x="18" y="18" width="288" height="594" fill="none" stroke="#f3b61f" stroke-opacity="0.45"/>
+
+    <path d="M162 62l13 40 42 13-27 31 2 44-30-21-30 21 2-44-27-31 42-13 13-40z" fill="#f3b61f"/>
+
+    <g font-family="'Nirmala UI', 'Noto Sans Tamil', sans-serif" font-weight="700" fill="#f3b61f" text-anchor="middle">
+      <text x="162" y="270" font-size="62">வெற்றி</text>
+      <text x="162" y="346" font-size="28" fill="#f7f0e3">நமது பயணம்</text>
+    </g>
+
+    <line x1="54" y1="405" x2="270" y2="405" stroke="#f3b61f" stroke-opacity="0.45"/>
+    <text x="162" y="458" fill="#f7f0e3" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="4">TAMILAGA VETTRI</text>
+    <text x="162" y="484" fill="#f7f0e3" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="4">KAZHAGAM</text>
+    <text x="162" y="546" fill="#f3b61f" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="4">EST. 2024 · TAMIL NADU</text>
+    <circle cx="42" cy="588" r="3" fill="#f3b61f"/>
+    <circle cx="282" cy="588" r="3" fill="#f3b61f"/>
+  </g>
+</svg>
