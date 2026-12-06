@@ -172,7 +172,7 @@ names, marks and political symbols remain the property of their respective owner
 ## Live site
 
 Deployed with GitHub Pages from the `main` branch of
-<https://github.com/prasanthrama007-sys/isupporttvk>:
-<https://prasanthrama007-sys.github.io/isupporttvk/>. Every push to `main` redeploys it.
+<https://github.com/isupporttvk/isupporttvk.github.io>:
+<https://isupporttvk.github.io/>. Every push to `main` redeploys it.
 If you move to a custom domain, update the canonical, `og:url`, `og:image` and `twitter:image`
 addresses in `index.html`.

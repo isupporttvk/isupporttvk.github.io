@@ -259,7 +259,7 @@
   }
 
   /* -------------------------------------------------------
-     Join modal + demo form
+     Join modal + supporter form
      ------------------------------------------------------- */
 
   const modal = document.getElementById("join-modal");
@@ -365,8 +365,38 @@
     });
   }
 
+  /* Live mode: when the form has data-endpoint (a Google Form
+     ".../formResponse" URL) and data-entry-* attributes, submissions are
+     sent there. Without an endpoint the form stays in demo mode. */
+  const endpoint = form ? (form.dataset.endpoint || "").trim() : "";
+  const isLive = /^https:\/\/docs\.google\.com\/forms\/.+\/formResponse$/.test(
+    endpoint,
+  );
+  const formError = document.getElementById("form-error");
+  const submitButton = form ? form.querySelector('button[type="submit"]') : null;
+
+  if (isLive) {
+    document
+      .querySelectorAll("[data-demo-only]")
+      .forEach((element) => (element.hidden = true));
+    document
+      .querySelectorAll("[data-live-only]")
+      .forEach((element) => (element.hidden = false));
+  }
+
+  async function sendToGoogleForm(data) {
+    const payload = new URLSearchParams();
+    ["name", "district", "email", "interest"].forEach((field) => {
+      const entry = form.dataset["entry" + field[0].toUpperCase() + field.slice(1)];
+      if (entry) payload.append(entry, String(data.get(field) || "").trim());
+    });
+    // Google Forms does not send CORS headers, so the response is opaque.
+    // A network failure still rejects, which is what we report to the user.
+    await fetch(endpoint, { method: "POST", mode: "no-cors", body: payload });
+  }
+
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (!form.checkValidity()) {
@@ -375,6 +405,25 @@
       }
 
       const data = new FormData(form);
+      if (formError) formError.hidden = true;
+
+      if (isLive) {
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.setAttribute("aria-busy", "true");
+        }
+        try {
+          await sendToGoogleForm(data);
+        } catch (error) {
+          if (formError) formError.hidden = false;
+          return;
+        } finally {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.removeAttribute("aria-busy");
+          }
+        }
+      }
       const rawName = String(data.get("name") || "").trim();
       const firstName = rawName.split(/\s+/)[0] || "friend";
 

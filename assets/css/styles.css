@@ -3352,3 +3352,19 @@ svg {
     transform: none;
   }
 }
+
+.form-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form-note--error {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.join-form button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}

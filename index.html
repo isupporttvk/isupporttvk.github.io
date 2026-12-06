@@ -19,9 +19,9 @@
       property="og:description"
       content="108 seats. 34.9% of the vote. A trust vote won with 144 MLAs. A new chapter for Tamil Nadu."
     />
-    <link rel="canonical" href="https://prasanthrama007-sys.github.io/isupporttvk/" />
-    <meta property="og:url" content="https://prasanthrama007-sys.github.io/isupporttvk/" />
-    <meta property="og:image" content="https://prasanthrama007-sys.github.io/isupporttvk/assets/og-image.png" />
+    <link rel="canonical" href="https://isupporttvk.github.io/" />
+    <meta property="og:url" content="https://isupporttvk.github.io/" />
+    <meta property="og:image" content="https://isupporttvk.github.io/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,7 +30,7 @@
       name="twitter:description"
       content="A supporter-built platform for a fairer, stronger Tamil Nadu."
     />
-    <meta name="twitter:image" content="https://prasanthrama007-sys.github.io/isupporttvk/assets/og-image.png" />
+    <meta name="twitter:image" content="https://isupporttvk.github.io/assets/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -986,7 +986,16 @@
           </p>
         </div>
 
-        <form class="join-form" id="join-form" novalidate>
+        <form
+          class="join-form"
+          id="join-form"
+          novalidate
+          data-endpoint=""
+          data-entry-name=""
+          data-entry-district=""
+          data-entry-email=""
+          data-entry-interest=""
+        >
           <div class="field-row">
             <div class="field">
               <label for="supporter-name">Your name</label>
@@ -1086,9 +1095,20 @@
             </svg>
           </button>
 
-          <p class="form-note">
+          <p class="form-note form-note--error" id="form-error" role="alert" hidden>
+            Sorry, we couldn't send that. Check your connection and try again.
+          </p>
+
+          <p class="form-note" data-demo-only>
             Demo form: this static site does not send or store your details.
-            Connect it to your campaign CRM before launch.
+          </p>
+
+          <p class="form-note" data-live-only hidden>
+            Privacy: we store your name, district, email (if given) and choice
+            in a private Google Sheet run by the volunteers behind this site,
+            used only to contact you about supporter activities. We never
+            sell or share it. To be removed, email
+            <a href="mailto:prasanthrama007@gmail.com">prasanthrama007@gmail.com</a>.
           </p>
         </form>
 
@@ -1109,7 +1129,7 @@
             Your voice is part of the movement. Together, we can build a fairer,
             stronger Tamil Nadu.
           </p>
-          <p class="form-success__note">
+          <p class="form-success__note" data-demo-only>
             This was a demo submission — no personal data was sent or stored.
           </p>
           <button
